@@ -1,20 +1,8 @@
-# CS_Lab_1
+# CS_Lab_1 - Group 7 Submission
 
-A simple class portal where students can log in, set a fun personal
-message on their page, and update their password.
+## Video Link
 
-## Features
-
-- Log in with a username and password
-- View your own page with a welcome message
-- Set a short personal message that shows up on your page
-- Change your password any time
-
-## Tech Stack
-
-- [Node.js](https://nodejs.org/) with [Express](https://expressjs.com/)
-- [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) for storage
-- Plain HTML/CSS, no front-end framework
+https://drive.google.com/file/d/1TAM1xr8wIH_DQSgpbUQlOEGfG7e_f86K/view?usp=sharing
 
 ## Getting Started
 

@@ -15,7 +15,27 @@ router.get("/account", (req, res) => {
   }
 
   const messageBlock = me.message
-    ? `<div class="message-box">💬 <strong>${me.display_name}'s message:</strong><br>${me.message}</div>`
+    ? `<div class="message-box" id="msgBox">
+         <p>🔒 Message is locked.</p>
+         <input type="password" id="unlockPwd" placeholder="Enter your password">
+         <button id="unlockBtn" class="btn btn-yellow">Unlock 🔓</button>
+       </div>
+       <script src="/public/crypto.js"></script>
+       <script>
+         const ciphertext = "${me.message}";
+         const iv = "${me.iv}";
+         document.getElementById('unlockBtn').addEventListener('click', async () => {
+           const pwd = document.getElementById('unlockPwd').value;
+           try {
+             const key = await hashPassword(pwd);
+             const plain = await decryptData(key, ciphertext, iv);
+             document.getElementById('msgBox').innerHTML = '💬 <strong>Your message:</strong><br>' + plain;
+             document.getElementById('msgBox').classList.remove('empty');
+           } catch(e) {
+             alert('Failed to decrypt. Wrong password?');
+           }
+         });
+       </script>`
     : `<div class="message-box empty">💬 No message set yet.</div>`;
 
   res.send(page("My Page", `
